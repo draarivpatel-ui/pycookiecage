@@ -15,6 +15,22 @@ class SerializeCookieTests(unittest.TestCase):
             serialize_cookie("sid", "abc"),
         )
 
+    def test_ascii_cookie_octets(self):
+        for code in range(128):
+            with self.subTest(code=code):
+                value = chr(code)
+                if value in "\r\n":
+                    error = "CRLF"
+                elif code < 32 or code == 127:
+                    error = "CONTROL_CHARACTER"
+                elif value in ' ",;\\':
+                    error = "INVALID_VALUE"
+                else:
+                    header = serialize_cookie("sid", value)
+                    self.assertEqual(header.split(";", 1)[0], "sid=" + value)
+                    continue
+                assert_error_code(self, error, serialize_cookie, "sid", value)
+
     def test_empty_value_is_valid(self):
         self.assertEqual(
             "sid=; Path=/; HttpOnly; Secure; SameSite=Lax",
