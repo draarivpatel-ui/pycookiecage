@@ -38,9 +38,9 @@ class PackageMetadataTests(unittest.TestCase):
     def test_project_name_and_version(self):
         text = read("pyproject.toml")
         self.assertIn('name = "pycookiecage"', text)
-        self.assertIn('version = "1.0.0"', text)
+        self.assertIn('version = "1.1.0"', text)
         self.assertIn('license = "MIT"', text)
-        self.assertEqual("1.0.0", pycookiecage.__version__)
+        self.assertEqual("1.1.0", pycookiecage.__version__)
 
     def test_project_urls_point_to_public_repository(self):
         text = read("pyproject.toml")

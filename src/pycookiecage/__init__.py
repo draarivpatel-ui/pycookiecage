@@ -16,7 +16,7 @@ from .parsing import parse_cookie_header
 from .serialization import delete_cookie, serialize_cookie
 from .signing import VerifiedCookie, sign_cookie_value, verify_cookie_value
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 __all__ = [
     "CookieCageError",

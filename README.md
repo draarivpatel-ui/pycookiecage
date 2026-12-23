@@ -191,7 +191,7 @@ Branch on `exc.code`, not the human-readable message. The stable exported list i
 
 ## Test evidence and development
 
-The offline unittest suite currently contains 594 real deterministic tests covering RFC 6265 validation, case-insensitive prefixes, attribute invariants, CRLF and smuggling rejection, cookie-tossing defenses, parser bounds, HMAC framing, rotation, canonical base64url, expiry, weak-key rejection, the guard, the CLI, typing exports, packaging, and repository hygiene. All 594 tests passed in the local verification run for this commit.
+The offline unittest suite currently contains 597 real deterministic tests covering RFC 6265 validation, case-insensitive prefixes, attribute invariants, CRLF and smuggling rejection, cookie-tossing defenses, parser bounds, HMAC framing, rotation, canonical base64url, expiry, weak-key rejection, the guard, the CLI, typing exports, packaging, and repository hygiene. All 597 tests passed in the local verification run for this commit.
 
 Run the suite with:
 

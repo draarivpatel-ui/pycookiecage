@@ -38,7 +38,7 @@ CRLF_RE = re.compile(r"[\r\n]")
 CONTROL_RE = re.compile(r"[\x00-\x1F\x7F-\x9F]")
 NON_ASCII_RE = re.compile(r"[^\x00-\x7F]")
 IPV4_SHAPE_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+\Z")
-NUMERIC_HOST_PART_RE = re.compile(r"^(?:0[xX][0-9A-Fa-f]+|[0-9]+)\Z")
+NUMERIC_HOST_PART_RE = re.compile(r"^(?:0[xX][0-9A-Fa-f]*|[0-9]+)\Z")
 DNS_LABEL_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\Z")
 
 COMMON_PUBLIC_SUFFIXES = frozenset(
