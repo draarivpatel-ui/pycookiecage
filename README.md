@@ -8,8 +8,10 @@ pycookiecage is the Python stdlib companion to the JavaScript `cookiecage` packa
 
 ## Installation
 
+`pycookiecage` is not on PyPI yet. Install it from GitHub:
+
 ```bash
-python3 -m pip install pycookiecage
+python3 -m pip install git+https://github.com/draarivpatel-ui/pycookiecage.git
 ```
 
 For local development from a source checkout:
