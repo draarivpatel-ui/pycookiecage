@@ -5,6 +5,8 @@ import unittest
 
 from pycookiecage import delete_cookie, serialize_cookie
 
+from pycookiecage.validation import validate_cookie_name
+
 from _support import UTC, assert_error_code
 
 
@@ -14,6 +16,21 @@ class SerializeCookieTests(unittest.TestCase):
             "sid=abc; Path=/; HttpOnly; Secure; SameSite=Lax",
             serialize_cookie("sid", "abc"),
         )
+
+    def test_cookie_name_token_punctuation(self):
+        for char in "!#$%&'*+-.^_`|~":
+            with self.subTest(char=char):
+                name = "a" + char + "b"
+                self.assertEqual(validate_cookie_name(name), name)
+                self.assertEqual(serialize_cookie(name, "v").split(";", 1)[0], name + "=v")
+
+    def test_cookie_name_separators(self):
+        for char in '()<>@,;:\\"/[]?={} \t':
+            with self.subTest(char=char):
+                name = "a" + char + "b"
+                code = "CONTROL_CHARACTER" if char == "\t" else "INVALID_NAME"
+                assert_error_code(self, code, validate_cookie_name, name)
+                assert_error_code(self, code, serialize_cookie, name, "v")
 
     def test_ascii_cookie_octets(self):
         for code in range(128):
