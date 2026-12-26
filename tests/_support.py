@@ -23,9 +23,3 @@ def assert_error_code(testcase, code, func, *args, **kwargs):
         func(*args, **kwargs)
     testcase.assertEqual(code, caught.exception.code)
     return caught.exception
-
-
-def matrix_method(check):
-    def method(self):
-        check(self)
-    return method
