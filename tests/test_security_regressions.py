@@ -1,7 +1,6 @@
 """Focused regression tests for red-team lessons and integration behavior."""
 
 import datetime
-import re
 import unittest
 
 from pycookiecage import parse_cookie_header, serialize_cookie, sign_cookie_value, verify_cookie_value

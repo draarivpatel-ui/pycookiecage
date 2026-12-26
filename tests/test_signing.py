@@ -380,11 +380,6 @@ class SignedEnvelopeTests(unittest.TestCase):
     def valid_signed(self):
         return _sign(max_age=60)
 
-    def replace_part(self, index, value):
-        parts = _parts(self.valid_signed())
-        parts[index] = value
-        return ".".join(parts)
-
     def test_non_string_signed_value_rejects(self):
         assert_error_code(self, "INVALID_INPUT", verify_cookie_value, "sid", b"v1", STRONG_KEY, now=NOW_MS)
 
